@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // ==========================================
+// KUMPULAN SCRIPT JAVASCRIPT - LKPD & LOGIKA
+// ==========================================
+
+// --- SOAL 1: MENENTUKAN LAMA BEKERJA ---
+function hitungLamaBekerja(jamMasuk, jamKeluar) {
+    let lama = jamKeluar - jamMasuk;
+    if (lama <= 0) {
+        lama += 12;
+    }
+    return `Lama Bekerja ${lama} Jam`;
+}
+
+
+// --- SOAL 2: MENENTUKAN BIAYA PARKIR ---
+function hitungBiayaParkir(jamMasuk, jamKeluar) {
+    let lama = jamKeluar - jamMasuk;
+    if (lama <= 0) {
+        lama += 12;
+    }
+
+    let tarif = 0;
+    if (lama <= 2) {
+        tarif = 1500;
+    } else {
+        tarif = 1500 + (lama - 2) * 1000;
+    }
+
+    return `Lama Parkir ${lama} Jam, Tarif Parkir (Rp) ${tarif}`;
+}
+
+
+// --- SOAL 3: MENGHITUNG SELISIH WAKTU (JAM & MENIT) ---
+function hitungSelisihWaktu(jamMulai, menitMulai, jamKeluar, menitKeluar) {
+    let totalMenitMulai = (jamMulai * 60) + menitMulai;
+    let totalMenitKeluar = (jamKeluar * 60) + menitKeluar;
+
+    if (totalMenitKeluar <= totalMenitMulai) {
+        totalMenitKeluar += 1440;
+    }
+
+    let selisihMenit = totalMenitKeluar - totalMenitMulai;
+    let hasilJam = Math.floor(selisihMenit / 60);
+    let sisaMenit = selisihMenit % 60;
+
+    return `Lama (${selisihMenit} menit) -> ${hasilJam} jam ${sisaMenit} menit`;
+}
+
+
+// --- SOAL 4: MENAIKKAN WAKTU 1 MENIT ---
+function tambahSatuMenit(jam, menit) {
+    menit += 1;
+    if (menit === 60) {
+        menit = 0;
+        jam += 1;
+    }
+    if (jam === 25) {
+        jam = 0;
+    }
+
+    let formatJam = String(jam).padStart(2, '0');
+    let formatMenit = String(menit).padStart(2, '0');
+    return `${formatJam} ${formatMenit}`;
+}
+
+
+// --- SOAL 5: MENGHITUNG JUMLAH MOBIL (KAPASITAS 7) ---
+function hitungJumlahMobil(jumlahPeserta) {
+    let kapasitas = 7;
+    let jumlahMobil = Math.ceil(jumlahPeserta / kapasitas);
+    return `Jumlah Peserta: ${jumlahPeserta} -> Jumlah Mobil: ${jumlahMobil}`;
+}
+
+
+// --- SOAL 6: MENENTUKAN N HARI YANG AKAN DATANG ---
+function tentukanHari(n) {
+    const daftarHari = ["SENIN", "SELASA", "RABU", "KAMIS", "JUMAT", "SABTU", "MINGGU"];
+    let indexHari = n % 7;
+    return daftarHari[indexHari];
+}
+
+
+// --- SOAL 7: TERBILANG ANGKA 1-99 ---
+function terbilang(angka) {
+    const satuanArr = ["", "SATU", "DUA", "TIGA", "EMPAT", "LIMA", "ENAM", "TUJUH", "DELAPAN", "SEMBILAN"];
+
+    if (angka === 10) return "SEPULUH";
+    if (angka === 11) return "SEBELAS";
+    
+    if (angka < 10) {
+        return satuanArr[angka];
+    } else if (angka < 20) {
+        return satuanArr[angka % 10] + " BELAS";
+    } else {
+        let puluhan = Math.floor(angka / 10);
+        let sisa = angka % 10;
+        let hasilPuluhan = satuanArr[puluhan] + " PULUH";
+        if (sisa === 0) {
+            return hasilPuluhan;
+        } else {
+            return hasilPuluhan + " " + satuanArr[sisa];
+        }
+    }
+}
+    </script>
+</body>
+</html>

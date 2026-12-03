@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    const siswa = ["Andi", "Budi", "Citra"];
+
+    console.log("Daftar Siswa:");
+
+    siswa.forEach((nama, index) => {
+
+        console.log(`${index + 1}. ${nama}`);
+    });
+    //---------------------------------------------------
+    //menghitung nilai rata2
+    function hitungRataRata(arr) {
+    if (arr.length === 0) return 0;
+    let total = arr.reduce((acc, val) => acc + val, 0);
+    return total / arr.length;
+    }
+
+    console.log(hitungRataRata([80.5, 90.0, 75.5, 85.0])); // Output: 82.75
+    //---------------------------------------------------
+    //ngurut angka
+    function urutkanAngka(arr) {
+    return [...arr].sort((a, b) => a - b);
+    }
+
+    let angka = [45.5, 12.1, 89.3, 23.4];
+    console.log(urutkanAngka(angka)); // Output: [12.1, 23.4, 45.5, 89.3]
+    //----------------------------------------------------
+    //angka trebesar
+    function cariAngkaTerbesar(arr) {
+    if (arr.length === 0) return null;
+    return Math.max(...arr);
+    }
+
+    console.log(cariAngkaTerbesar([12.5, 45.2, 99.9, 54.1])); // Output: 99.9
+    //----------------------------------------------------
+    //fibonaci
+    function deretFibonacci(n) {
+    if (n <= 0) return [];
+    if (n === 1) return [0];
+    
+    let fib = [0, 1];
+    for (let i = 2; i < n; i++) {
+        fib[i] = fib[i - 1] + fib[i - 2];
+    }
+    return fib;
+    }
+
+    console.log(deretFibonacci(7)); // Output: [0, 1, 1, 2, 3, 5, 8]
+    </script>
+</body>
+</html>

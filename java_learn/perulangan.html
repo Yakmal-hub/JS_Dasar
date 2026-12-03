@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+// A. LEVEL DASAR
+// 1. Menampilkan bilangan dari 1 sampai n (n >= 1)
+function tampil1SampaiN(n) {
+    let hasil = [];
+    for (let i = 1; i <= n; i++) {
+        hasil.push(i);
+    }
+    return hasil;
+}
+
+// 2. Menampilkan bilangan dari batasAwal sampai batasAkhir
+function tampilBatas(batasAwal, batasAkhir) {
+    let hasil = [];
+    for (let i = batasAwal; i <= batasAkhir; i++) {
+        hasil.push(i);
+    }
+    return hasil;
+}
+
+// 3. Menampilkan bilangan ganjil dari batasAwal sampai batasAkhir
+function tampilGanjil(batasAwal, batasAkhir) {
+    let hasil = [];
+    for (let i = batasAwal; i <= batasAkhir; i++) {
+        if (i % 2 !== 0) {
+            hasil.push(i);
+        }
+    }
+    return hasil;
+}
+
+// 4. Menampilkan bilangan yang habis dibagi 5 dari batasAwal sampai batasAkhir
+function tampilHabisBagi5(batasAwal, batasAkhir) {
+    let hasil = [];
+    for (let i = batasAwal; i <= batasAkhir; i++) {
+        if (i % 5 === 0) {
+            hasil.push(i);
+        }
+    }
+    return hasil;
+}
+
+
+// ==========================================
+// B. LEVEL MENENGAH
+
+// 1. Menampilkan banyaknya bilangan ganjil dari batasAwal sampai batasAkhir
+function hitungBanyakGanjil(batasAwal, batasAkhir) {
+    let count = 0;
+    for (let i = batasAwal; i <= batasAkhir; i++) {
+        if (i % 2 !== 0) {
+            count++;
+        }
+    }
+    return count;
+}
+
+// 2. Menampilkan jumlah (sum) deret bilangan ganjil
+function jumlahDeretGanjil(batasAwal, batasAkhir) {
+    let sum = 0;
+    for (let i = batasAwal; i <= batasAkhir; i++) {
+        if (i % 2 !== 0) {
+            sum += i;
+        }
+    }
+    return sum;
+}
+
+// 3. Menghitung rata-rata dari n buah bilangan dalam array
+function hitungRataRataArray(arr) {
+    if (arr.length === 0) return 0;
+    let sum = arr.reduce((a, b) => a + b, 0);
+    return sum / arr.length;
+}
+
+// 4. Fungsi pendukung untuk Menu Luas Bangun (Segitiga & Persegi Panjang)
+function luasSegitiga(alas, tinggi) {
+    return 0.5 * alas * tinggi;
+}
+
+function luasPersegiPanjang(panjang, lebar) {
+    return panjang * lebar;
+}
+
+
+// ==========================================
+// C. LEVEL MAHIR
+
+// 1 & 2. Menghitung n! dengan tampilan detail (misal: 5! = 5*4*3*2*1 = 120)
+function faktorialDetail(n) {
+    if (n < 0) return "Tidak terdefinisi untuk bilangan negatif";
+    if (n === 0) return "0! = 1";
+    
+    let hasil = 1;
+    let deretStr = "";
+    for (let i = n; i >= 1; i--) {
+        hasil *= i;
+        deretStr += (i === n ? "" : "*") + i;
+    }
+    return `${n}! = ${deretStr} = ${hasil}`;
+}
+
+// 3. Menampilkan deret Fibonacci menggunakan array
+function deretFibonacci(n) {
+    if (n <= 0) return [];
+    if (n === 1) return [0];
+    
+    let fib = [0, 1];
+    for (let i = 2; i < n; i++) {
+        fib[i] = fib[i - 1] + fib[i - 2];
+    }
+    return fib;
+}
+
+// 4. Menghitung Pembagi Bersama Terbesar (FPB / GCD) menggunakan Algoritma Euclidean
+function cariFPB(a, b) {
+    while (b !== 0) {
+        let temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+// 5. Simulasi Pemilihan Ketua Kelas
+class PemilihanKetuaKelas {
+    constructor() {
+        this.suara = { 1: 0, 2: 0 }; // 1: Rumana, 2: Muhidin
+        this.kandidat = { 1: "Rumana", 2: "Muhidin" };
+    }
+
+    pilihKandidat(noUrut) {
+        if (this.suara[noUrut] !== undefined) {
+            this.suara[noUrut]++;
+            return `Suara untuk ${this.kandidat[noUrut]} berhasil ditambahkan.`;
+        }
+        return "Nomor kandidat tidak valid.";
+    }
+
+    rekapitulasi(username, password) {
+        // Asumsi username & password panitia: admin / 12345
+        if (username === "admin" && password === "12345") {
+            return `REKAPITULASI SUARA:\n[1] Rumana : ${this.suara[1]} suara\n[2] Muhidin : ${this.suara[2]} suara`;
+        }
+        return "Akses ditolak: Username atau password salah!";
+    }
+}
+
+// 6. Pencetakan Pola Bintang & Angka (Pola 1 s.d 4)
+
+// Pola 1 (Contoh n=4): Segitiga siku-siku bintang
+function cetakPola1(n) {
+    let hasil = "";
+    for (let i = 1; i <= n; i++) {
+        let baris = "";
+        for (let j = 1; j <= i; j++) {
+            baris += "* ";
+        }
+        hasil += baris.trim() + "\n";
+    }
+    return hasil;
+}
+
+// Pola 2 (Contoh n=4): Bintang di diagonal dengan '0' di sekitarnya
+function cetakPola2(n) {
+    let hasil = "";
+    for (let i = 1; i <= n; i++) {
+        let baris = "";
+        for (let j = 1; j <= n; j++) {
+            if (j === i) {
+                baris += "* ";
+            } else if (j < i) {
+                baris += "0 ";
+            } else {
+                baris += "  ";
+            }
+        }
+        hasil += baris.trimRight() + "\n";
+    }
+    return hasil;
+}
+
+// Pola 3 (Contoh n=5, ganjil): Pola silang/diagonal
+function cetakPola3(n) {
+    let hasil = "";
+    for (let i = 1; i <= n; i++) {
+        let baris = "";
+        for (let j = 1; j <= n; j++) {
+            if (j === 1 || j === n || i === j || j === (n - i + 1)) {
+                baris += "* ";
+            } else {
+                baris += "0 ";
+            }
+        }
+        hasil += baris.trim() + "\n";
+    }
+    return hasil;
+}
+
+// Pola 4 (Contoh n >= 3): Kombinasi '0' dan '*' bertingkat
+function cetakPola4(n) {
+    let hasil = "";
+    let jumlahNol = n;
+    let jumlahBintang = 1;
+    // Berdasarkan contoh soal (3 baris iterasi proporsional)
+    for (let i = 0; i < 3; i++) {
+        let baris = "0".repeat(jumlahNol) + "*".repeat(jumlahBintang);
+        hasil += baris + "\n";
+        jumlahNol--;
+        jumlahBintang += 2;
+    }
+    return hasil;
+}
+    </script>
+</body>
+</html>
